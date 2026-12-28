@@ -1,7 +1,8 @@
 const currencyFormatter = new Intl.NumberFormat("en-SG", {
   style: "currency",
   currency: "SGD",
-  maximumFractionDigits: 0
+  minimumFractionDigits: 0,
+  maximumFractionDigits: 2
 });
 
 const dateFormatter = new Intl.DateTimeFormat("en-SG", {
