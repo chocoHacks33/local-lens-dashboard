@@ -24,6 +24,14 @@ export function summarizeEvents(items) {
   };
 }
 
+export function outingDays(items) {
+  const calendar = new Intl.DateTimeFormat("en-SG", {
+    timeZone: "Asia/Singapore",
+    dateStyle: "short"
+  });
+  return new Set(items.map(item => calendar.format(new Date(item.startsAt)))).size;
+}
+
 export function formatMoney(amount) {
   return currencyFormatter.format(amount);
 }
