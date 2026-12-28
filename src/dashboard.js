@@ -12,6 +12,11 @@ const dateFormatter = new Intl.DateTimeFormat("en-SG", {
   minute: "2-digit"
 });
 
+export function shortlistMessage(count) {
+  if (!count) return "No events listed. Check back for new dates.";
+  return count === 1 ? "1 curated event" : count + " curated events";
+}
+
 export function sortEvents(items) {
   return [...items].sort((left, right) => new Date(left.startsAt) - new Date(right.startsAt));
 }

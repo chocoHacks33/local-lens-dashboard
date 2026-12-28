@@ -1,5 +1,5 @@
 import { events } from "./data.js";
-import { formatEventDate, formatMoney, sortEvents, summarizeEvents } from "./dashboard.js";
+import { formatEventDate, formatMoney, sortEvents, shortlistMessage, summarizeEvents } from "./dashboard.js";
 
 const eventGrid = document.querySelector("#event-grid");
 const eventCount = document.querySelector("#event-count");
@@ -44,7 +44,8 @@ function renderDashboard(items) {
   eventCount.textContent = String(summary.count);
   ticketTotal.textContent = formatMoney(summary.ticketTotal);
   categoryCount.textContent = String(summary.categoryCount);
-  eventSummary.textContent = `${summary.count} curated events`;
+  eventSummary.textContent = shortlistMessage(summary.count);
+  eventGrid.hidden = sortedEvents.length === 0;
   eventGrid.replaceChildren(...sortedEvents.map(createEventCard));
 }
 
