@@ -28,6 +28,13 @@ export function formatMoney(amount) {
   return currencyFormatter.format(amount);
 }
 
+export function availableTicketCost(items) {
+  return items.reduce((sum, event) => {
+    if (event.attending >= event.capacity) return sum;
+    return sum + event.price;
+  }, 0);
+}
+
 export function formatEventDate(startsAt) {
   return dateFormatter.format(new Date(startsAt));
 }
