@@ -1,3 +1,4 @@
+import { availableTicketCost } from "./dashboard.js";
 import { events } from "./data.js";
 import { formatEventDate, formatMoney, sortEvents, summarizeEvents } from "./dashboard.js";
 
@@ -43,6 +44,10 @@ function renderDashboard(items) {
 
   eventCount.textContent = String(summary.count);
   ticketTotal.textContent = formatMoney(summary.ticketTotal);
+  const available = availableTicketCost(items);
+  if (available < summary.ticketTotal) {
+    appendTextElement(ticketTotal, "small", "event-meta", ` · ${formatMoney(available)} excluding full events`);
+  }
   categoryCount.textContent = String(summary.categoryCount);
   eventSummary.textContent = `${summary.count} curated events`;
   eventGrid.replaceChildren(...sortedEvents.map(createEventCard));
