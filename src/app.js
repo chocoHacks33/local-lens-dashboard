@@ -1,3 +1,4 @@
+import { outingDays } from "./dashboard.js";
 import { events } from "./data.js";
 import { formatEventDate, formatMoney, sortEvents, summarizeEvents } from "./dashboard.js";
 
@@ -42,6 +43,8 @@ function renderDashboard(items) {
   const summary = summarizeEvents(sortedEvents);
 
   eventCount.textContent = String(summary.count);
+  const days = outingDays(items);
+  appendTextElement(eventCount, "small", "event-meta", days === 1 ? " on 1 day" : ` over ${days} days`);
   ticketTotal.textContent = formatMoney(summary.ticketTotal);
   categoryCount.textContent = String(summary.categoryCount);
   eventSummary.textContent = `${summary.count} curated events`;
