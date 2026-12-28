@@ -1,5 +1,5 @@
 import { events } from "./data.js";
-import { formatEventDate, formatMoney, sortEvents, summarizeEvents } from "./dashboard.js";
+import { eventCalendarParts, formatEventDate, formatMoney, sortEvents, summarizeEvents } from "./dashboard.js";
 
 const eventGrid = document.querySelector("#event-grid");
 const eventCount = document.querySelector("#event-count");
@@ -20,16 +20,16 @@ function createEventCard(event) {
   const article = document.createElement("article");
   article.className = "event-card";
 
-  const calendarDate = new Date(event.startsAt);
+  const calendarDate = eventCalendarParts(event.startsAt);
   const dateBlock = document.createElement("time");
   dateBlock.className = "event-date";
   dateBlock.dateTime = event.startsAt;
-  appendTextElement(dateBlock, "span", "", calendarDate.toLocaleDateString("en-SG", { month: "short" }));
-  appendTextElement(dateBlock, "span", "", calendarDate.toLocaleDateString("en-SG", { day: "numeric" }));
+  appendTextElement(dateBlock, "span", "", calendarDate.month);
+  appendTextElement(dateBlock, "span", "", calendarDate.day);
 
   const content = document.createElement("div");
   appendTextElement(content, "h3", "", event.title);
-  appendTextElement(content, "p", "event-meta", `${formatEventDate(event.startsAt)} · ${event.venue} · ${formatMoney(event.price)}`);
+  appendTextElement(content, "p", "event-meta", `${formatEventDate(event.startsAt)} SGT · ${event.venue} · ${formatMoney(event.price)}`);
   appendTextElement(content, "p", "event-description", event.description);
   appendTextElement(content, "span", "category", event.category);
 

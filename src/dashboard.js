@@ -5,12 +5,22 @@ const currencyFormatter = new Intl.NumberFormat("en-SG", {
 });
 
 const dateFormatter = new Intl.DateTimeFormat("en-SG", {
+  timeZone: "Asia/Singapore",
   weekday: "short",
   day: "numeric",
   month: "short",
   hour: "numeric",
   minute: "2-digit"
 });
+
+export function eventCalendarParts(startsAt) {
+  const date = new Date(startsAt);
+  const options = { timeZone: "Asia/Singapore" };
+  return {
+    month: date.toLocaleDateString("en-SG", { ...options, month: "short" }),
+    day: date.toLocaleDateString("en-SG", { ...options, day: "numeric" })
+  };
+}
 
 export function sortEvents(items) {
   return [...items].sort((left, right) => new Date(left.startsAt) - new Date(right.startsAt));
